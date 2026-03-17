@@ -12,12 +12,11 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 class MainTest {
 
     private MyApplicationContext context;
-    private BeanAnnotationProcessor processor;
 
     @BeforeEach
     void setUp() {
         context = new MyApplicationContext();
-        processor = new BeanAnnotationProcessor(context);
+        BeanAnnotationProcessor processor = new BeanAnnotationProcessor(context);
         processor.processConfigurationClass(AppConfig.class);
     }
 
