@@ -9,9 +9,12 @@ import static java.util.Arrays.stream;
 public class BeanAnnotationProcessor {
 
     private final MyApplicationContext context;
+    private final ValueAnnotationProcessor valueProcessor;
 
     public BeanAnnotationProcessor(MyApplicationContext context) {
         this.context = context;
+        PropertiesLoader propertiesLoader = new PropertiesLoader();
+        this.valueProcessor = new ValueAnnotationProcessor(propertiesLoader);
     }
 
     public void processConfigurationClass(Class<?> configClass) {
@@ -36,6 +39,7 @@ public class BeanAnnotationProcessor {
         try {
             Object configInstance = configClass.getDeclaredConstructor().newInstance();
             Object bean = beanMethod.invoke(configInstance);
+            valueProcessor.injectValues(bean);
             String beanName = beanMethod.getName();
             context.registerBean(beanName, bean);
         } catch (Exception e) {
