@@ -1,7 +1,7 @@
 package org.example;
 
 import org.example.config.AppConfig;
-import org.example.core.BeanAnnotationProcessor;
+import org.example.core.MyBeanAnnotationProcessor;
 import org.example.core.MyApplicationContext;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -16,7 +16,7 @@ class MainTest {
     @BeforeEach
     void setUp() {
         context = new MyApplicationContext();
-        BeanAnnotationProcessor processor = new BeanAnnotationProcessor(context);
+        MyBeanAnnotationProcessor processor = new MyBeanAnnotationProcessor(context);
         processor.processConfigurationClass(AppConfig.class);
     }
 

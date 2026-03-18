@@ -4,11 +4,11 @@ import org.example.annotations.MyValue;
 
 import java.lang.reflect.Field;
 
-public class ValueAnnotationProcessor {
+public class MyValueAnnotationProcessor {
 
     private final PropertiesLoader propertiesLoader;
 
-    public ValueAnnotationProcessor(PropertiesLoader propertiesLoader) {
+    public MyValueAnnotationProcessor(PropertiesLoader propertiesLoader) {
         this.propertiesLoader = propertiesLoader;
     }
 
