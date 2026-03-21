@@ -12,7 +12,6 @@ public class MyBeanAnnotationProcessor {
 
     public MyBeanAnnotationProcessor(MyApplicationContext context) {
         this.context = context;
-        PropertiesLoader propertiesLoader = new PropertiesLoader();
     }
 
     public void processConfigurationClass(Class<?> configClass) {
